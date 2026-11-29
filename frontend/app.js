@@ -1,7 +1,3 @@
-// ================= SETTINGS =================
-
-// the backend and the website run on the same address,
-// so we only need the path (works on your laptop and on Render)
 const API = "";
 
 
@@ -158,8 +154,6 @@ async function register(event) {
 
 // ================= DASHBOARD PAGE (app.html) =================
 
-// This runs when the page opens.
-// index.html has no projects table, so nothing happens there.
 window.onload = function () {
     if (document.getElementById("projects-table-body") === null) return;
 

@@ -606,10 +606,6 @@ td select {
     color: #334155;
 }
 
-/* ===== Final fixes ===== */
-
-/* the first rule of this file makes EVERY button 100% wide,
-   these buttons should only be as wide as their text */
 .primary-btn,
 .cancel-btn,
 .edit-btn,
@@ -624,7 +620,6 @@ td select {
     background: #cbd5e1;
 }
 
-/* red "Overdue" label */
 .overdue-tag {
     background: #fee2e2;
     color: #b91c1c;
@@ -636,7 +631,6 @@ td select {
     white-space: nowrap;
 }
 
-/* switch between list and board */
 .view-toggle {
     display: flex;
     gap: 10px;
