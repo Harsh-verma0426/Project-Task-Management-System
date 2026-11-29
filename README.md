@@ -44,36 +44,35 @@ The backend (FastAPI + SQLite) also serves the frontend (plain HTML, CSS and Jav
 
 **Login**
 
-![Login page]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\login.png")
+![Login page](src/project_task_management_system/docs/screenshots/login.png)
 
 **Dashboard**
 
-![Dashboard]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\dashboard.png")
+![Dashboard](src/project_task_management_system/docs/screenshots/dashboard.png)
 
 **Projects**
 
-![Projects]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\projects.png")
+![Projects](src/project_task_management_system/docs/screenshots/projects.png)
 
 **Project details** (progress and tasks of one project)
 
-![Project details]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\project-details.png")
+![Project details](src/project_task_management_system/docs/screenshots/project-details.png)
 
 **Task list**
 
-![Task list]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\task-list.png")
+![Task list](src/project_task_management_system/docs/screenshots/task-list.png)
 
 **Task board**
 
-![Task board]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\task-board.png")
+![Task board](src/project_task_management_system/docs/screenshots/task-board.png)
 
 **Team members**
 
-![Team members]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\team.png")
+![Team members](src/project_task_management_system/docs/screenshots/team.png)
 
 **My tasks** (Member view)
 
-![My tasks]("D:\workshop\Project-Task-Management-System\src\project_task_management_system\docs\screenshots\my-tasks.png")
-
+![My tasks](src/project_task_management_system/docs/screenshots/my-tasks.png)
 ## Tech Stack
 
 | Part | Technology |
@@ -97,9 +96,11 @@ Project-Task-Management-System/
 │   ├── app.js             # talks to the API and draws the pages
 │   └── style.css
 ├── src/
-│   └──project_task_management_system/
-        └──docs/
-            └──screenshots      # images used in this README
+│   └── project_task_management_system/
+│       └── docs/
+│           └── screenshots/   # images used in this README
+├── pyproject.toml
+├── uv.lock
 ├── requirements.txt
 ├── .gitignore
 └── README.md
