@@ -2,7 +2,6 @@ import sqlite3
 import os
 from pathlib import Path
 
-# Local database path; Render can use a persistent disk
 DB_PATH = Path(os.getenv("DB_PATH", Path(__file__).resolve().parent / "task.db"))
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 

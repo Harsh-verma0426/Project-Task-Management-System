@@ -12,8 +12,6 @@ create_tables()
 
 app = FastAPI()
 
-
-# this lets the frontend html files talk to the backend (CORS)
 @app.middleware("http")
 async def allow_frontend(request, call_next):
     # the browser first sends an OPTIONS request to ask for permission
@@ -27,10 +25,6 @@ async def allow_frontend(request, call_next):
     response.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
     return response
 
-
-# connect to the database
-# (all the endpoints below are "async def", so they all run in the same thread
-#  and share this one connection safely)
 conn = sqlite3.connect(DB_PATH, check_same_thread=False)
 conn.row_factory = sqlite3.Row
 conn.execute("PRAGMA foreign_keys = ON")
@@ -38,10 +32,7 @@ conn.execute("PRAGMA foreign_keys = ON")
 STATUS_LIST = ["Pending", "In Progress", "Completed"]
 PRIORITY_LIST = ["Low", "Medium", "High"]
 
-
-# ------------------------------------------------
 # helper functions
-# ------------------------------------------------
 
 def get_logged_in_user(authorization):
     # the frontend sends:  Authorization: Bearer <token>
@@ -63,7 +54,7 @@ def get_logged_in_user(authorization):
 
 
 def clean_email(email):
-    # "  Swarnim@Gmail.com " and "swarnim@gmail.com" are the same email
+    # 'user123@gmail.com' and 'User123@gmail.com' are the same email
     return str(email).strip().lower()
 
 
@@ -425,8 +416,6 @@ async def create_task(data: dict, authorization: str = Header(None)):
     conn.commit()
     return {"message": "Task created successfully", "task_id": cur.lastrowid}
 
-
-# example: /tasks?project_id=1&status=Completed
 @app.get("/tasks")
 async def get_all_tasks(
     project_id: int = None,
