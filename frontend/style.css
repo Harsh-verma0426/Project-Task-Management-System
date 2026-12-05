@@ -702,3 +702,7 @@ td select {
         grid-template-columns: 1fr;
     }
 }
+
+.task-card[draggable="true"] { cursor: grab; }
+.task-card.dragging { opacity: 0.4; }
+.drag-over { outline: 2px dashed #6366f1; outline-offset: -4px; }
