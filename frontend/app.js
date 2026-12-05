@@ -1029,7 +1029,16 @@ function displayBoard(list) {
         columnTasks.forEach(task => {
             const card = document.createElement("div");
             card.className = "task-card";
-
+            const canMove = isAdmin() || task.assigned_to === user.id;
+            if (canMove) {
+                card.draggable = true;
+                card.addEventListener("dragstart", e => {
+                    e.dataTransfer.setData("text/plain", task.id);
+                    card.classList.add("dragging");
+                });
+                card.addEventListener("dragend", () => card.classList.remove("dragging"));
+            }        
+            
             // admin can move any task, a member only their own tasks
             let statusBox = "";
             if (isAdmin() || task.assigned_to === user.id) {
@@ -1049,6 +1058,34 @@ function displayBoard(list) {
             `;
 
             box.appendChild(card);
+        });
+    });
+}
+
+function setupBoardDrop() {
+    const zones = {
+        "board-pending": "Pending",
+        "board-progress": "In Progress",
+        "board-completed": "Completed"
+    };
+
+    Object.keys(zones).forEach(boxId => {
+        const column = document.getElementById(boxId).parentElement;
+
+        column.addEventListener("dragover", e => {
+            e.preventDefault();
+            column.classList.add("drag-over");
+        });
+        column.addEventListener("dragleave", () => column.classList.remove("drag-over"));
+        column.addEventListener("drop", e => {
+            e.preventDefault();
+            column.classList.remove("drag-over");
+
+            const id = e.dataTransfer.getData("text/plain");
+            const task = tasks.find(t => t.id == id);
+            if (task && task.status === zones[boxId]) return; 
+
+            changeTaskStatus(id, zones[boxId]);
         });
     });
 }
